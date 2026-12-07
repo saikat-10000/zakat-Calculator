@@ -129,6 +129,11 @@ label.check input { margin: 0; width: 18px; height: 18px; accent-color: var(--gr
 code { background: #eef3f1; padding: 1px 5px; border-radius: 4px; font-size: .88em; }
 
 footer { text-align: center; color: var(--muted); padding: 10px 0 28px; font-size: .85rem; }
+.team { background: var(--green-dark); color: #d7ebe3; padding: 26px 20px 22px; margin-top: 10px; }
+.team-title { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--gold); margin-bottom: 10px; }
+.team-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+.team-names span { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: .92rem; }
+.team-sub { margin-top: 12px; font-size: .8rem; color: #a9cbbd; }
 
 .print-btn { margin-top: 14px; width: 100%; }
 
