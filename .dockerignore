@@ -1,0 +1,5 @@
+ZakatCalculator.exe
+ZakatCalculator
+*.o
+.git
+docs/*.png

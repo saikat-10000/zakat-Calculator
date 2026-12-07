@@ -1,0 +1,5 @@
+# compiled programs (build them with build.bat / build.sh)
+ZakatCalculator.exe
+ZakatCalculator
+*.o
+*.exe
