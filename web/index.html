@@ -8,139 +8,235 @@
 </head>
 <body>
 
+<!-- ============ Top bar ============ -->
+<nav class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="m17 3 .9 1.8L20 5.2l-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L14 5.2l2.1-.4Z"/></svg>
+      </span>
+      <span>Zakat<b>Calc</b></span>
+    </a>
+    <div class="topbar-links">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <span class="badge">C++ OOP</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ Hero ============ -->
 <header class="hero">
-  <div class="hero-inner">
-    <div class="logo">☪</div>
-    <div>
-      <h1>Zakat Calculator <span class="bn">যাকাত ক্যালকুলেটর</span></h1>
-      <p>Calculate the zakat you owe. The calculation is done by a C++ program built with Object-Oriented Programming.</p>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow">Purify your wealth · সম্পদ পবিত্র করুন</span>
+      <h1>Calculate your Zakat<br><span class="gold">with confidence.</span></h1>
+      <p>Enter what you own and what you owe. A C++ engine built with Object-Oriented Programming checks the nisab and the hawl, then works out exactly how much you need to pay.</p>
+      <a href="#calculator" class="btn btn-gold">Start calculating
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">2.5%</span><span class="stat-label">Zakat rate</span></div>
+      <div class="stat"><span class="stat-value">52.5</span><span class="stat-label">Bhori silver nisab</span></div>
+      <div class="stat"><span class="stat-value">7.5</span><span class="stat-label">Bhori gold nisab</span></div>
+      <div class="stat"><span class="stat-value">1 yr</span><span class="stat-label">Lunar year (hawl)</span></div>
     </div>
   </div>
 </header>
 
-<main class="layout">
+<!-- ============ Calculator ============ -->
+<main id="calculator" class="container layout">
   <form id="zakatForm" class="form" novalidate>
 
     <!-- 1. Settings -->
     <section class="card">
-      <h2><span class="step">1</span> Settings <span class="bn">সেটিংস</span></h2>
-      <div class="grid">
-        <label>Unit for gold &amp; silver
-          <select name="unit" id="unit">
-            <option value="gram">Gram (g)</option>
-            <option value="bhori">Bhori / Vori (11.664 g)</option>
-          </select>
-        </label>
-        <label>Nisab standard <span class="hint">নিসাব</span>
-          <select name="nisab">
-            <option value="silver">Silver: 52.5 bhori (recommended)</option>
-            <option value="gold">Gold: 7.5 bhori</option>
-          </select>
-        </label>
+      <div class="card-head">
+        <span class="step">01</span>
+        <div><h2>Settings</h2><p>সেটিংস · choose units and nisab standard</p></div>
       </div>
-      <label class="check">
+
+      <div class="row">
+        <span class="field-label">Unit for gold &amp; silver</span>
+        <div class="segmented">
+          <label><input type="radio" name="unit" value="gram" checked><span>Gram</span></label>
+          <label><input type="radio" name="unit" value="bhori"><span>Bhori / Vori</span></label>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="field-label">Nisab standard <small>নিসাব</small></span>
+        <div class="segmented">
+          <label><input type="radio" name="nisab" value="silver" checked><span>Silver · 612.36 g <em>recommended</em></span></label>
+          <label><input type="radio" name="nisab" value="gold"><span>Gold · 87.48 g</span></label>
+        </div>
+      </div>
+
+      <label class="switch">
         <input type="checkbox" name="hawl" value="yes" checked>
-        I have held this wealth for one full lunar (Hijri) year <span class="bn">(এক বছর পূর্ণ হয়েছে)</span>
+        <span class="track"></span>
+        <span class="switch-text">I have held this wealth for one full lunar (Hijri) year <small>এক বছর পূর্ণ হয়েছে</small></span>
       </label>
     </section>
 
     <!-- 2. Market price -->
     <section class="card">
-      <h2><span class="step">2</span> Today's Market Price <span class="bn">আজকের বাজারদর</span></h2>
-      <p class="note">Check the current price from BAJUS or your local jeweller. Price is per <b class="unitName">gram</b>.</p>
+      <div class="card-head">
+        <span class="step">02</span>
+        <div><h2>Today's market price</h2><p>আজকের বাজারদর · check BAJUS or your local jeweller</p></div>
+      </div>
       <div class="grid">
-        <label>Gold price (BDT per <span class="unitName">gram</span>)
-          <input name="goldPrice" inputmode="decimal" placeholder="e.g. 15000">
+        <label class="field">
+          <span class="field-label">Gold price</span>
+          <span class="input"><span class="pre">৳</span><input name="goldPrice" inputmode="decimal" placeholder="e.g. 15000"><span class="suf">/ <span class="unitName">gram</span></span></span>
         </label>
-        <label>Silver price (BDT per <span class="unitName">gram</span>)
-          <input name="silverPrice" inputmode="decimal" placeholder="e.g. 250">
+        <label class="field">
+          <span class="field-label">Silver price</span>
+          <span class="input"><span class="pre">৳</span><input name="silverPrice" inputmode="decimal" placeholder="e.g. 250"><span class="suf">/ <span class="unitName">gram</span></span></span>
         </label>
       </div>
     </section>
 
     <!-- 3. Assets -->
     <section class="card">
-      <h2><span class="step">3</span> Your Assets <span class="bn">আপনার সম্পদ</span></h2>
+      <div class="card-head">
+        <span class="step">03</span>
+        <div><h2>Your assets</h2><p>আপনার সম্পদ · everything you own today</p></div>
+      </div>
+
+      <div class="subhead">Precious metals</div>
       <div class="grid">
-        <label>Gold you own (<span class="unitName">gram</span>)
-          <input name="goldWeight" inputmode="decimal" placeholder="0">
+        <label class="field">
+          <span class="field-label">Gold you own</span>
+          <span class="input"><input name="goldWeight" inputmode="decimal" placeholder="0"><span class="suf unitName">gram</span></span>
         </label>
-        <label>Silver you own (<span class="unitName">gram</span>)
-          <input name="silverWeight" inputmode="decimal" placeholder="0">
-        </label>
-        <label>Cash in hand <span class="hint">নগদ টাকা</span>
-          <input name="cash" inputmode="decimal" placeholder="0">
-        </label>
-        <label>Bank, bKash, Nagad balance
-          <input name="bank" inputmode="decimal" placeholder="0">
-        </label>
-        <label>Business goods (selling value)
-          <input name="business" inputmode="decimal" placeholder="0">
-        </label>
-        <label>Shares, DPS, FDR, Sanchayapatra
-          <input name="investment" inputmode="decimal" placeholder="0">
-        </label>
-        <label>Money you lent to others
-          <input name="receivable" inputmode="decimal" placeholder="0">
-        </label>
-        <label>Home, car, furniture <span class="hint">(own use, exempt)</span>
-          <input name="personal" inputmode="decimal" placeholder="0">
+        <label class="field">
+          <span class="field-label">Silver you own</span>
+          <span class="input"><input name="silverWeight" inputmode="decimal" placeholder="0"><span class="suf unitName">gram</span></span>
         </label>
       </div>
-      <label class="check">
+
+      <div class="subhead">Money &amp; investments</div>
+      <div class="grid">
+        <label class="field">
+          <span class="field-label">Cash in hand <small>নগদ টাকা</small></span>
+          <span class="input"><span class="pre">৳</span><input name="cash" inputmode="decimal" placeholder="0"></span>
+        </label>
+        <label class="field">
+          <span class="field-label">Bank, bKash, Nagad</span>
+          <span class="input"><span class="pre">৳</span><input name="bank" inputmode="decimal" placeholder="0"></span>
+        </label>
+        <label class="field">
+          <span class="field-label">Business goods <small>selling value</small></span>
+          <span class="input"><span class="pre">৳</span><input name="business" inputmode="decimal" placeholder="0"></span>
+        </label>
+        <label class="field">
+          <span class="field-label">Shares, DPS, FDR, Sanchayapatra</span>
+          <span class="input"><span class="pre">৳</span><input name="investment" inputmode="decimal" placeholder="0"></span>
+        </label>
+        <label class="field">
+          <span class="field-label">Money you lent to others</span>
+          <span class="input"><span class="pre">৳</span><input name="receivable" inputmode="decimal" placeholder="0"></span>
+        </label>
+        <label class="field">
+          <span class="field-label">Home, car, furniture <small>own use · exempt</small></span>
+          <span class="input"><span class="pre">৳</span><input name="personal" inputmode="decimal" placeholder="0"></span>
+        </label>
+      </div>
+
+      <label class="switch">
         <input type="checkbox" name="receivableRecoverable" value="yes" checked>
-        I expect the money I lent to be repaid
+        <span class="track"></span>
+        <span class="switch-text">I expect the money I lent to be repaid</span>
       </label>
     </section>
 
     <!-- 4. Liabilities -->
     <section class="card">
-      <h2><span class="step">4</span> Liabilities <span class="bn">দেনা / ঋণ</span></h2>
+      <div class="card-head">
+        <span class="step">04</span>
+        <div><h2>Liabilities</h2><p>দেনা / ঋণ · deducted from your wealth</p></div>
+      </div>
       <div class="grid">
-        <label>Loans you must repay now
-          <input name="debts" inputmode="decimal" placeholder="0">
+        <label class="field">
+          <span class="field-label">Loans you must repay now</span>
+          <span class="input"><span class="pre">৳</span><input name="debts" inputmode="decimal" placeholder="0"></span>
         </label>
-        <label>Unpaid bills, rent, salaries
-          <input name="bills" inputmode="decimal" placeholder="0">
+        <label class="field">
+          <span class="field-label">Unpaid bills, rent, salaries</span>
+          <span class="input"><span class="pre">৳</span><input name="bills" inputmode="decimal" placeholder="0"></span>
         </label>
       </div>
     </section>
 
     <div class="actions">
-      <button type="submit" class="btn primary">Calculate Zakat</button>
-      <button type="button" class="btn" id="sampleBtn">Fill Sample Data</button>
-      <button type="reset" class="btn ghost">Clear</button>
+      <button type="submit" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>
+        Calculate Zakat
+      </button>
+      <button type="button" class="btn btn-outline" id="sampleBtn">Fill sample data</button>
+      <button type="reset" class="btn btn-ghost">Clear</button>
     </div>
   </form>
 
   <!-- Result panel -->
   <aside class="result-wrap">
-    <div id="result" class="card result empty">
-      <h2>Result <span class="bn">ফলাফল</span></h2>
-      <p class="muted">Fill in the form and press <b>Calculate Zakat</b>.</p>
+    <div id="result" class="result-card empty">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </div>
+      <h3>Your result appears here</h3>
+      <p>Fill in the form and press <b>Calculate Zakat</b>. ফলাফল এখানে দেখাবে।</p>
     </div>
   </aside>
 </main>
 
-<section class="layout-single">
-  <details class="card about">
-    <summary>How this project works (C++ OOP)</summary>
-    <ul>
-      <li><b>Abstraction</b>: <code>FinancialItem</code>, <code>Asset</code>, <code>PreciousMetal</code> and <code>NisabRule</code> are abstract classes with pure virtual functions.</li>
-      <li><b>Encapsulation</b>: every class keeps its data <code>private</code> and checks values in setters (a negative amount is rejected).</li>
-      <li><b>Inheritance</b>: <code>Gold</code> and <code>Silver</code> inherit from <code>PreciousMetal</code>; <code>Cash</code>, <code>BankBalance</code>, <code>Receivable</code>... inherit from <code>MonetaryAsset</code>.</li>
-      <li><b>Polymorphism</b>: <code>ZakatCalculator</code> loops over <code>Asset*</code> pointers and calls <code>getAmount()</code> and <code>isZakatable()</code>. Each class answers in its own way.</li>
-    </ul>
-    <p class="muted">This page (HTML/CSS/JS) is only the screen. Every calculation is done by the C++ program, which receives the form at <code>/api/calculate</code>.</p>
-  </details>
+<!-- ============ How it works ============ -->
+<section id="how" class="container how">
+  <div class="how-head">
+    <span class="eyebrow dark">Under the hood</span>
+    <h2>Built with the four pillars of OOP</h2>
+    <p>This page is only the screen. Every calculation is done by the C++ program, which receives the form at <code>/api/calculate</code>.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="pillar-num">01</span>
+      <h3>Abstraction</h3>
+      <p><code>FinancialItem</code>, <code>Asset</code>, <code>PreciousMetal</code> and <code>NisabRule</code> are abstract classes with pure virtual functions.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">02</span>
+      <h3>Encapsulation</h3>
+      <p>Every class keeps its data <code>private</code> and validates values in setters, so a negative amount is rejected.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">03</span>
+      <h3>Inheritance</h3>
+      <p><code>Gold</code> and <code>Silver</code> inherit from <code>PreciousMetal</code>; <code>Cash</code>, <code>Receivable</code> and more inherit from <code>MonetaryAsset</code>.</p>
+    </div>
+    <div class="pillar">
+      <span class="pillar-num">04</span>
+      <h3>Polymorphism</h3>
+      <p><code>ZakatCalculator</code> loops over <code>Asset*</code> pointers; each class answers <code>getAmount()</code> and <code>isZakatable()</code> its own way.</p>
+    </div>
+  </div>
 </section>
 
 <footer class="team">
-  <div class="team-title">Made by</div>
-  <div class="team-names">
-    <span>Saikat Chakraborty</span>
+  <div class="container team-inner">
+    <div class="team-brand">
+      <span class="brand-mark small">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </span>
+      <div>
+        <div class="team-title">Made by</div>
+        <div class="team-names">
+          <span>Saikat Chakraborty</span>
+        </div>
+      </div>
+    </div>
+    <div class="team-sub">Zakat Calculator · C++ OOP Project</div>
   </div>
-  <div class="team-sub">Zakat Calculator · C++ OOP Project</div>
 </footer>
 
 <script src="app.js"></script>
